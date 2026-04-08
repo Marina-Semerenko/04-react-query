@@ -1,8 +1,15 @@
 import css from './Loader.module.css'
 
+interface LoaderProps { 
+    isLoading: boolean;
+}
 
-export default function Loader() { 
+export default function Loader({isLoading}: LoaderProps) { 
     return (
-        <p className={css.text}>Loading movies, please wait...</p>
-    );
+        <div>
+            {isLoading && <p className={css.text}>
+                Loading movies, please wait...</p> 
+            }
+        </div>
+    )
 }
